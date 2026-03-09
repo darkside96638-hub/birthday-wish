@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shanta✨19</title>
+
+<style>
+    .love-text{
+max-width:420px;
+margin:auto;
+font-size:20px;
+line-height:1.8;
+text-align:center;
+}
+
+/* animation for each line */
+
+.line{
+opacity:0;
+display:inline-block;
+animation:fadeLine 1.5s forwards;
+}
+
+/* delays */
+
+.line:nth-child(1){
+animation-delay:1s;
+}
+
+.line:nth-child(3){
+animation-delay:2.5s;
+}
+
+.line:nth-child(5){
+animation-delay:4s;
+}
+
+.line:nth-child(7){
+animation-delay:5.5s;
+}
+
+/* animation movement */
+
+@keyframes fadeLine{
+0%{
+opacity:0;
+transform:translateY(20px);
+}
+
+100%{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* highlight birthday line */
+
+.line:first-child{
+font-size:24px;
+color:#ff8ad8;
+text-shadow:0 0 10px pink;
+}
+body{
+margin:0;
+overflow:hidden;
+background:black;
+font-family:'Poppins',sans-serif;
+color:white;
+}
+
+/* Overlay */
+#overlay{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:black;
+font-size:28px;
+cursor:pointer;
+z-index:20;
+}
+
+/* Galaxy canvas */
+canvas{
+position:absolute;
+top:0;
+left:0;
+z-index:0;
+}
+
+/* Content */
+#content{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+z-index:5;
+opacity:0;
+transition:2s;
+max-width:600px;
+width:90%;
+}
+
+/* Background Moving Text */
+.bg-text{
+position:absolute;
+top:40%;
+left:0;
+width:200%;
+font-size:80px;
+font-weight:bold;
+color:rgba(255,255,255,0.05);
+white-space:nowrap;
+animation:scrollText 20s linear infinite;
+}
+
+@keyframes scrollText{
+0%{transform:translateX(0);}
+100%{transform:translateX(-50%);}
+}
+
+/* Main Title */
+.main-title{
+font-size:50px;
+background:linear-gradient(270deg,#ff00cc,#ff66ff,#ffffff,#ff00cc);
+background-size:800% 800%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:gradientShift 6s ease infinite, glowPulse 2s infinite alternate;
+position:relative;
+z-index:2;
+}
+
+@keyframes gradientShift{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+@keyframes glowPulse{
+from{text-shadow:0 0 15px #ff33cc;}
+to{text-shadow:0 0 40px #ff99ff;}
+}
+
+/* Sparkles */
+.sparkle{
+position:absolute;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 10px white;
+animation:sparkleAnim 2s infinite ease-in-out;
+}
+
+@keyframes sparkleAnim{
+0%,100%{opacity:0;transform:scale(0);}
+50%{opacity:1;transform:scale(1.5);}
+}
+
+/* Photo Collage */
+
+.photo-collage{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.photo-collage img{
+position:absolute;
+width:120px;
+height:120px;
+object-fit:cover;
+border-radius:20px;
+border:3px solid white;
+box-shadow:0 0 25px #ff66cc;
+transition:0.4s;
+}
+
+.photo-collage img:hover{
+transform:scale(1.1) rotate(5deg);
+box-shadow:0 0 40px #ff00cc;
+}
+
+/* Buttons */
+.btn{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin:10px;
+}
+
+#yes{
+background:#ff4da6;
+color:white;
+box-shadow:0 0 15px pink;
+}
+
+#no{
+background:white;
+color:black;
+position:absolute;
+}
+
+#bunny{
+font-size:70px;
+display:none;
+animation:bounce 0.6s infinite alternate;
+}
+
+@keyframes bounce{
+from{transform:translateY(0);}
+to{transform:translateY(-20px);}
+}
+
+/* Floating hearts */
+.heart{
+position:absolute;
+font-size:20px;
+animation:rise 6s linear infinite;
+}
+
+@keyframes rise{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+p{max-width:420px;margin:auto;}
+</style>
+</head>
+
+<body>
+
+<div id="overlay">💖kiss The screen to See the Surprise 💖</div>
+
+<div class="bg-text">HAPPY BIRTHDAY • HAPPY BIRTHDAY • HAPPY BIRTHDAY •</div>
+
+<canvas id="stars"></canvas>
+
+<div id="content">
+
+<h1 class="main-title">Shanta ✨ 19</h1>
+
+<p class="love-text">
+    <span class="line">Happy BIRTHDAY</span><br>
+<span class="line">You walked into my life and turned ordinary days into magic.</span><br>
+<span class="line">Your eyes are my favorite place in this world.</span><br>
+<span class="line">I’m so grateful to love you today and always.</span>
+</p>
+
+
+<h2>Do You Love Me? 💌</h2>
+
+<button class="btn" id="yes">YES 💖</button>
+<button class="btn" id="no">NO 🙈</button>
+
+<div id="bunny">🐰💞</div>
+
+<div class="photo-collage">
+<img src="image/pic 1.jpeg" style="top:3%; left:1%;">
+<img src="image/pic 2.jpeg" style="top:3%; right:1%;">
+<img src="image/pic 3.jpeg" style="bottom:5%; left:3%;">
+<img src="image/pic 4.jpeg" style="bottom:5%; right:3%;">
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="audio/Edd_Sheeran_-_Perfect_(mp3.pm).mp3">
+</audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+
+/* 3D Galaxy */
+let scene=new THREE.Scene();
+let camera=new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,0.1,1000);
+let renderer=new THREE.WebGLRenderer();
+renderer.setSize(window.innerWidth,window.innerHeight);
+document.body.appendChild(renderer.domElement);
+camera.position.z=5;
+
+let starsGeometry=new THREE.BufferGeometry();
+let starCount=3000;
+let posArray=new Float32Array(starCount*3);
+for(let i=0;i<starCount*3;i++){
+posArray[i]=(Math.random()-0.5)*50;
+}
+starsGeometry.setAttribute('position',new THREE.BufferAttribute(posArray,3));
+let starsMaterial=new THREE.PointsMaterial({size:0.02});
+let starsMesh=new THREE.Points(starsGeometry,starsMaterial);
+scene.add(starsMesh);
+
+function animate(){
+requestAnimationFrame(animate);
+starsMesh.rotation.y+=0.0005;
+renderer.render(scene,camera);
+}
+animate();
+
+/* Start */
+document.getElementById("overlay").onclick=function(){
+this.style.display="none";
+document.getElementById("content").style.opacity=1;
+document.getElementById("music").play();
+};
+
+/* Sparkles */
+for(let i=0;i<40;i++){
+let s=document.createElement("div");
+s.className="sparkle";
+s.style.top=(window.innerHeight/2 + Math.random()*200 -100)+"px";
+s.style.left=(window.innerWidth/2 + Math.random()*400 -200)+"px";
+document.body.appendChild(s);
+}
+
+/* Floating hearts */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.color="pink";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},500);
+
+/* NO button runs */
+let noBtn=document.getElementById("no");
+noBtn.addEventListener("mouseover",()=>{
+noBtn.style.top=Math.random()*window.innerHeight+"px";
+noBtn.style.left=Math.random()*window.innerWidth+"px";
+});
+
+/* YES reaction */
+document.getElementById("yes").onclick=function(){
+document.getElementById("bunny").style.display="block";
+alert("I knew it 😌💖 I Love You More!");
+};
+
+</script>
+
+</body>
+</html>
